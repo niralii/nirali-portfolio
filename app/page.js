@@ -73,7 +73,10 @@ export default function Home() {
                 She is an AI/ML Engineer at Nirchem Dyes and Chemicals, building Generative AI and predictive systems, with a past experience in computer vision. She has experience working as a scientific reviewer at Cactus Communications (1.5 years) and as a frontend software developer at Gujarati Gaurav Charitable Trust of India (1 year). She has a total work experience of 5+ years with an additional 1 year including internships. 
               </p>
               <p>
-                Nirali loves exploring the intersection of AI and education. Please reach out if you would like to collaborate on any projects or research!
+                Nirali loves exploring the intersection of AI and online education. Her future goals include pursuing a doctorate in this field. Please reach out if you would like to collaborate on any projects or research!
+              </p>
+              <p>
+                In her free time, she plays squash and tennis and likes to explore new EDM music while jogging. (She is currently training for a 10k marathon.)
               </p>
             </div>
             <div className="bio-image">
