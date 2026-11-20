@@ -63,14 +63,14 @@ export default function Home() {
           <div className="bio-container">
             <div className="bio-text">
               <p>
-                Nirali has recently graduated with a Master's in Machine Learning from Georgia Institute of Technology. She is currently working as a student researcher testing small latent world models in multiagent scenarios. She has been conducting research at the Human Augmented Analytics Lab at Georgia Tech on the project AI For Mental Health, where she is using causal inference tests to isolate factors that predict a student's mood. She is also the admin of the lab and is designing a Canva course to provide guidance to students getting into research.
+                Nirali has recently graduated with a Master's in Machine Learning from Georgia Institute of Technology. She is currently working as a student researcher testing small latent world models in multiagent scenarios. She has been conducting research at the Human Augmented Analytics Lab at Georgia Tech on the project AI For Mental Health, where she is using causal inference tests to isolate factors that predict a student's mood. She is also the admin of the lab and is designing a Canvas course to provide guidance to students getting into research.
               </p>
               <p>
                 She previously worked as a student Machine Learning
                 Software Developer for the VIP Project at AI Makerspace, Pace Labs, at her university where she automated data preprocessing for researchers to analyze large-scale datasets within minutes. She has also worked as an NLP student researcher at Lucy Labs, where she published three research papers. Her research focused on topic modeling and data coding to understand how AI and other factors have evolved in online education in the last ten years.  
               </p>
               <p>
-                She is currently working at Nirchem Dyes and Chemicals as a generative AI engineer and earlier worked there as a Data Scientist. She has experience working as a scientific reviewer at Cactus Communications (1.5 years) and as a frontend software developer at Gujarati Gaurav Charitable Trust of India (1 year). She has a total work experience of 5+ years with an additional 1 year including internships. 
+                She is an AI/ML Engineer at Nirchem Dyes and Chemicals, building Generative AI and predictive systems, with a past experience in computer vision. She has experience working as a scientific reviewer at Cactus Communications (1.5 years) and as a frontend software developer at Gujarati Gaurav Charitable Trust of India (1 year). She has a total work experience of 5+ years with an additional 1 year including internships. 
               </p>
               <p>
                 Nirali loves exploring the intersection of AI and education. Please reach out if you would like to collaborate on any projects or research!
@@ -86,7 +86,9 @@ export default function Home() {
               <tbody>
                 <tr>
                   <td>Aug 2026</td>
-                  <td>HAAG Lab Admin, designing a Canva course serving as guidance for students getting into research</td>
+                  <td>
+                    <a href="https://sites.gatech.edu/human-augmented-analytics-group/" target="_blank" rel="noopener noreferrer" style={{ color: "#FF1493", textDecoration: "none" }}>HAAG Lab</a>{" "}Admin, designing a Canvas course serving as guidance for students getting into research
+                  </td>
                 </tr>
                 <tr>
                   <td>Jan 2026</td>
@@ -98,17 +100,8 @@ export default function Home() {
                 </tr>
                 <tr>
                   <td>Aug 2025</td>
-                  <td>Graduated! from Georgia Tech Master's in CS with specialization in Machine Learning</td>
+                  <td>Graduated! from Georgia Tech Online Master's in CS with specialization in Machine Learning</td>
                 </tr>
-                <tr>
-                  <td>April 2025</td>
-                    <td>
-                      Promoted as a generative AI engineer at {" "}
-                      <a href="https://nirchem.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#FF1493", textDecoration: "none" }}>Nirchem Dyes and Chemicals Pvt Ltd</a>
-                    </td>
-                </tr>
-                
-                
                 <tr>
                   <td>Aug 2024</td>
                     <td>
@@ -121,7 +114,7 @@ export default function Home() {
                   <td>Jan 2024</td>
                     <td>
                       Joined {" "}
-                      <a href="https://nirchem.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#FF1493", textDecoration: "none" }}>Nirchem Dyes and Chemicals Pvt Ltd</a>{" "} as a full-time Data Scientist
+                      <a href="https://nirchem.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#FF1493", textDecoration: "none" }}>Nirchem Dyes and Chemicals Pvt Ltd</a>{" "} as a full-time AI/ML Engineer
                     </td>
                 </tr>
                 <tr>
