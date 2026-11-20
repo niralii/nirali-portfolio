@@ -36,25 +36,29 @@ export default function NirchemProject() {
 
           {/* --- TITLE HEADER --- */}
           <header>
-            <h1>Nirchem Generative AI System</h1>
-            <p className="subtitle">Production multi-agent AI for manufacturing intelligence — QC, compliance, voice, and multimodal</p>
+            <h1>Nirchem Industrial AI &amp; Automated Inspection Platform</h1>
+            <dl className="meta-grid">
+              <div><dt>Role</dt><dd>AI/ML Engineer</dd></div>
+              <div><dt>Context</dt><dd>Nirchem Dyes &amp; Chemicals (Manufacturing Plant, Dahej / Mumbai)</dd></div>
+              <div><dt>Timeline</dt><dd>March 2024 – Present</dd></div>
+            </dl>
           </header>
 
-          {/* --- DEMO BANNER --- */}
+          {/* --- DISCLAIMER --- */}
           <div className="demo-banner">
             <div className="demo-banner-content">
               <div>
-                <p className="demo-label">Live Demo</p>
+                <p className="demo-label">Case Study Note</p>
                 <p className="demo-note">
-                  This is a sandboxed demo environment. The production LLM, knowledge base, 
-                  and operator data are deployed on-premise at the client facility and are confidential.
-                  The demo reflects the system architecture and capabilities only.
+                  This case study and any interactive components utilize sanitized demonstration data
+                  and synthetic batch records to illustrate plant tooling without exposing proprietary
+                  formulations or confidential facility data.
                 </p>
               </div>
-              <a 
-                href="https://nirchem-ai-app.azurewebsites.net" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://nirchem-ai-app.azurewebsites.net"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="demo-btn"
               >
                 Open Demo →
@@ -64,218 +68,131 @@ export default function NirchemProject() {
 
           <article className="content">
 
-            {/* --- DESCRIPTION --- */}
-            <section className="description-section">
-              <h2>What I Built</h2>
-              <p>
-                Nirchem AI is a production-grade generative AI system I designed and deployed for Nirchem Dyes & Chemicals, a specialty dye manufacturer in Mumbai. The system 
-                serves factory operators across quality control, CPCB wastewater compliance monitoring, 
-                logistics, and inventory management — replacing manual processes and 200-page English 
-                manuals with a conversational AI interface in Hindi, Hinglish, and English.
-              </p>
-              <p>
-                The core architecture is a 6-specialist multi-agent system built on LangGraph, where a 
-                supervisor agent routes each query to the appropriate specialist — QC, Production, 
-                Compliance, Sales, Logistics, or General — using a combination of keyword matching and 
-                LLM-based routing. Each specialist agent has its own tools, system prompt, and knowledge 
-                boundary to prevent hallucination across domains.
-              </p>
-            </section>
-
-            {/* --- ARCHITECTURE --- */}
+            {/* --- SECTION 1 --- */}
             <section>
-              <h2>System Architecture</h2>
-
-              <div className="arch-grid">
-                <div className="arch-card">
-                  <span className="arch-icon">🤖</span>
-                  <h3>Multi-Agent Orchestration</h3>
-                  <p>
-                    LangGraph agentic AI system with 6 specialized agents and ReAct-based reasoning. 
-                    Keyword and LLM-based hybrid routing directs queries to the correct specialist. 
-                    Circuit breaker pattern handles automatic failover between Groq cloud LLM and 
-                    on-premise Ollama when API limits or failures occur.
-                  </p>
-                </div>
-
-                <div className="arch-card">
-                  <span className="arch-icon">🔍</span>
-                  <h3>RAG Pipeline</h3>
-                  <p>
-                    Hybrid retrieval combining FAISS vector search and BM25 keyword retrieval, 
-                    with BGE sentence embeddings and cross-encoder reranking. Confidence gating 
-                    at threshold -2.0 acts as a guardrail — if retrieved context scores below 
-                    the threshold, the system declines to answer rather than hallucinate. 
-                    RAGAS faithfulness improved from 0.61 → 0.90 across 3 tracked pipeline iterations.
-                  </p>
-                </div>
-
-                <div className="arch-card">
-                  <span className="arch-icon">📊</span>
-                  <h3>Evaluation & MLOps</h3>
-                  <p>
-                    All 3 pipeline iterations tracked via MLflow and Azure ML model registry — 
-                    logging RAGAS metrics, model parameters, and retrieval configurations per run. 
-                    A 5-stage Azure DevOps CI/CD pipeline with Docker build and an automated 
-                    RAGAS quality gate (≥0.85) blocks deployment if evaluation scores regress.
-                    Inference token usage tracked via LangSmith with automated threshold alerts.
-                  </p>
-                </div>
-
-                <div className="arch-card">
-                  <span className="arch-icon">🗣️</span>
-                  <h3>Voice & Multimodal</h3>
-                  <p>
-                    Groq Whisper API (whisper-large-v3-turbo) handles voice transcription with 
-                    VAD filtering and ambient noise calibration — supporting Hindi, Hinglish, 
-                    and English with automatic language detection. LLaVA 13B vision-language 
-                    model extracts batch parameters directly from label photographs, eliminating 
-                    manual data entry for QC checks.
-                  </p>
-                </div>
-
-                <div className="arch-card">
-                  <span className="arch-icon">🔒</span>
-                  <h3>Security & Infrastructure</h3>
-                  <p>
-                    JWT authentication with role-based access control (QC Operator, Compliance 
-                    Officer, Admin). PostgreSQL with PgBouncer connection pooling for concurrent 
-                    operator access. Terraform IaC provisions Azure App Service, ACR, and Key Vault. 
-                    Prompt injection detection across 13 attack patterns with rate limiting at 
-                    200 requests/minute.
-                  </p>
-                </div>
-
-                <div className="arch-card">
-                  <span className="arch-icon">🏭</span>
-                  <h3>Dual Deployment</h3>
-                  <p>
-                    Azure App Service (managed identity, ACR, Key Vault) for the demo and 
-                    development environment. On-premise Ubuntu Server + Ollama (Llama 3.1 8B, 
-                    4-bit quantized) for the production factory deployment where operational 
-                    data cannot leave the factory network. FAISS index baked into the Docker 
-                    image at build time to eliminate cold start delays.
-                  </p>
-                </div>
+              <h2>1. Industrial Context &amp; The Problem</h2>
+              <p>Three problems were costing the plant time and exposure:</p>
+              <ul className="problem-list">
+                <li>
+                  <strong>Paper QC bottlenecks.</strong> Batch quality records were filled in by hand and
+                  reconciled later, so supplier and process drift showed up long after the batch had moved on.
+                </li>
+                <li>
+                  <strong>Environmental compliance exposure.</strong> Effluent discharge is held to strict
+                  CPCB/MPCB limits for BOD and COD. A breach is a regulatory problem, not just a quality problem.
+                </li>
+                <li>
+                  <strong>False-alarm spikes in denim dyeing inspection.</strong> On high-speed lines, fabric
+                  flutter tripped single-camera defect alerts often enough that operators stopped trusting them.
+                </li>
+              </ul>
+              <div className="goal-box">
+                <p className="goal-label">Goal</p>
+                <p>
+                  Build integrated edge computer vision for running fabric inspection, predictive analytics
+                  for environmental limits, and grounded assistant tools for shop-floor compliance.
+                </p>
               </div>
             </section>
 
-            {/* --- LLM EVALUATION --- */}
+            {/* --- SECTION 2 --- */}
             <section>
-              <h2>LLM Evaluation</h2>
-              <p>
-                Before settling on the current stack, I evaluated 5 LLMs across zero-shot accuracy 
-                and structured output reliability for manufacturing domain queries:
-              </p>
-              <div className="eval-table">
-                <div className="eval-row eval-header">
-                  <span>Model</span>
-                  <span>Outcome</span>
-                </div>
-                <div className="eval-row">
-                  <span>GPT-4o</span>
-                  <span>Strong quality, high cost at production scale</span>
-                </div>
-                <div className="eval-row">
-                  <span>Claude Sonnet</span>
-                  <span>Strong reasoning, limited tool-calling reliability</span>
-                </div>
-                <div className="eval-row">
-                  <span>Llama 3.3 70B</span>
-                  <span>Fast on Groq, insufficient manufacturing domain accuracy</span>
-                </div>
-                <div className="eval-row">
-                  <span>Llama 4 Scout</span>
-                  <span>Good performance, deprecated by provider</span>
-                </div>
-                <div className="eval-row eval-selected">
-                  <span>qwen/qwen3.6-27b ✓</span>
-                  <span>Best balance of accuracy, speed, and free tier — deployed with reasoning_effort="none" to suppress chain-of-thought tokens in user responses</span>
-                </div>
-              </div>
-            </section>
+              <h2>2. System Architecture &amp; Core Subsystems</h2>
 
-            {/* --- PERFORMANCE --- */}
-            <section>
-              <h2>Performance Metrics</h2>
-              <div className="metrics-grid">
-                <div className="metric-card">
-                  <p className="metric-value">0.90</p>
-                  <p className="metric-label">RAGAS Faithfulness</p>
-                </div>
-                <div className="metric-card">
-                  <p className="metric-value">0% </p>
-                  <p className="metric-label">Failure Rate (600 requests)</p>
-                </div>
-                <div className="metric-card">
-                  <p className="metric-value">41ms</p>
-                  <p className="metric-label">Health Endpoint (from 2400ms)</p>
-                </div>
-                <div className="metric-card">
-                  <p className="metric-value">107/107</p>
-                  <p className="metric-label">Tests Passing</p>
-                </div>
-                <div className="metric-card">
-                  <p className="metric-value">3</p>
-                  <p className="metric-label">RAG Pipeline Iterations</p>
-                </div>
-                <div className="metric-card">
-                  <p className="metric-value">5</p>
-                  <p className="metric-label">LLMs Evaluated</p>
-                </div>
+              <div className="subsystem">
+                <h3><span className="sub-tag">A</span> Edge Computer Vision (Inspection)</h3>
+                <ul>
+                  <li>
+                    NVIDIA Jetson Orin Nano running TensorRT-optimized YOLO models through NVIDIA DeepStream
+                    (<code>nvinfer</code>) across 8 RTSP IP camera streams.
+                  </li>
+                  <li>
+                    Multi-camera consensus: an alert fires only when 6 of 8 cameras confirm a defect across
+                    consecutive frames. This filters out false positives caused by fabric fluttering, at the
+                    cost of a few frames of added detection delay.
+                  </li>
+                </ul>
               </div>
-            </section>
 
-            {/* --- TOOLS --- */}
-            <section className="tools-section">
-              <h2>Tech Stack</h2>
-              <div className="stack-categories">
-                <div className="stack-category">
-                  <p className="stack-label">GenAI</p>
-                  <div className="tech-stack-list">
-                    <span>LangGraph</span>
-                    <span>LangChain</span>
-                    <span>LangSmith</span>
-                    <span>Groq</span>
-                    <span>Ollama</span>
-                    <span>LLaVA 13B</span>
-                    <span>Groq Whisper</span>
-                    <span>RAGAS</span>
-                    <span>MLflow</span>
-                    <span>FAISS</span>
-                    <span>BGE</span>
-                    <span>BM25</span>
+              <div className="subsystem">
+                <h3><span className="sub-tag">B</span> Predictive Compliance &amp; Sensor Analytics</h3>
+                <ul>
+                  <li>Historical batch QC data ingested through PostgreSQL with PgBouncer pooling for concurrent access.</li>
+                  <li>XGBoost models on raw material supplier quality variance, which achieved a 23% reduction.</li>
+                  <li>Time-series tracking of CPCB effluent thresholds (BOD/COD).</li>
+                  <li>Kafka-streamed Isolation Forest for machinery anomaly detection, at 87% precision.</li>
+                </ul>
+                <div className="metrics-grid">
+                  <div className="metric-card">
+                    <p className="metric-value">23%</p>
+                    <p className="metric-label">Supplier quality variance reduction</p>
                   </div>
-                </div>
-                <div className="stack-category">
-                  <p className="stack-label">Infrastructure</p>
-                  <div className="tech-stack-list">
-                    <span>Azure App Service</span>
-                    <span>Azure DevOps</span>
-                    <span>Azure ML</span>
-                    <span>Azure Key Vault</span>
-                    <span>ACR</span>
-                    <span>Docker</span>
-                    <span>Terraform</span>
-                    <span>FastAPI</span>
-                    <span>PostgreSQL</span>
-                    <span>PgBouncer</span>
-                    <span>JWT</span>
+                  <div className="metric-card">
+                    <p className="metric-value">87%</p>
+                    <p className="metric-label">Anomaly detection precision</p>
+                  </div>
+                  <div className="metric-card">
+                    <p className="metric-value">6 / 8</p>
+                    <p className="metric-label">Camera consensus to alert</p>
                   </div>
                 </div>
               </div>
+
+              <div className="subsystem">
+                <h3><span className="sub-tag">C</span> Operational Assistant &amp; Multimodal Intake</h3>
+                <ul>
+                  <li>
+                    Hybrid RAG (FAISS dense vector search plus BM25 keyword matching) over 5,000+ Material
+                    Safety Data Sheets (MSDS) and SOPs. Hybrid was chosen because pure vector embeddings
+                    fail on exact chemical CAS registry numbers.
+                  </li>
+                  <li>LLaVA vision extraction for stained or damaged barrel labels.</li>
+                  <li>
+                    Groq Whisper with Voice Activity Detection (VAD) noise-floor filtering for bilingual
+                    (Hindi/English) voice notes recorded next to loud plant machinery.
+                  </li>
+                </ul>
+              </div>
             </section>
 
-            {/* --- CONFIDENTIALITY NOTE --- */}
-            <div className="disclaimer-box">
-              <p>
-                <strong>Note:</strong> This demo runs on a sandboxed Azure environment with sample data. 
-                The production deployment — including the fine-tuned LLM, operator knowledge base, 
-                batch records, and compliance data — is deployed on-premise at the client facility 
-                and is confidential. The demo is intended to demonstrate system architecture and 
-                interaction patterns only.
-              </p>
-            </div>
+            {/* --- SECTION 3 --- */}
+            <section>
+              <h2>3. Key Technical Trade-offs &amp; Lessons</h2>
+
+              <div className="tradeoff">
+                <h3>Hybrid BM25 + dense search instead of pure vectors</h3>
+                <p>
+                  Dense embeddings handle natural-language safety questions well, such as what to do if a
+                  chemical splashes on skin. They fail on exact identifiers: CAS numbers are near-identical
+                  digit strings, so a query for one chemical can return the sheet for a different one.
+                  BM25 matches the literal token. Running both and merging the results gives exact lookups
+                  for CAS codes and semantic recall for free-text questions. The cost is two indexes to
+                  maintain and a merge step to tune.
+                </p>
+              </div>
+
+              <div className="tradeoff">
+                <h3>Jetson edge inference instead of cloud API streaming</h3>
+                <p>
+                  Eight continuous video streams do not fit the plant's bandwidth, and a round trip to a
+                  cloud API cannot meet the sub-second latency needed to flag a defect while the fabric is
+                  still moving. Running TensorRT-optimized models on a Jetson Orin Nano keeps frames on the
+                  local network. The trade-off is a fixed compute budget: model size, stream count and
+                  frame rate all have to be tuned against what the device can sustain.
+                </p>
+              </div>
+
+              <div className="tradeoff">
+                <h3>Cleaning noisy audio and damaged labels before inference</h3>
+                <p>
+                  Voice notes are recorded beside running machinery. Before transcription, VAD filtering
+                  against a calibrated noise floor strips non-speech segments, so Whisper is not fed
+                  machine noise to hallucinate text from. Barrel labels are often stained, scuffed or
+                  partly torn, so images are cleaned up before they reach LLaVA, and extracted fields are
+                  treated as suggestions for the operator to confirm, not as ground truth.
+                </p>
+              </div>
+            </section>
 
           </article>
         </div>
@@ -538,13 +455,34 @@ export default function NirchemProject() {
         }
         .disclaimer-box p { margin: 0; font-size: 0.95rem; color: var(--disclaimer-text); }
 
+        /* HEADER META */
+        .meta-grid { display: grid; gap: 0.6rem; margin: 1.2rem 0 0 0; }
+        .meta-grid div { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; }
+        .meta-grid dt { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-sub); padding-top: 0.2rem; }
+        .meta-grid dd { margin: 0; color: var(--text-main); line-height: 1.5; }
+
+        /* LISTS & BLOCKS */
+        .content ul { padding-left: 1.2rem; margin: 0 0 1rem 0; }
+        .content li { font-size: 1.02rem; line-height: 1.7; color: var(--text-main); margin-bottom: 0.5rem; }
+        .content code { background: var(--tag-bg); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+        .goal-box { border-left: 4px solid var(--accent-color); background: var(--card-bg); border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+        .goal-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-color); margin-bottom: 0.4rem; }
+        .goal-box p:last-child { margin: 0; }
+        .subsystem { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+        .subsystem ul { margin-bottom: 0; }
+        .subsystem .metrics-grid { margin-top: 1.25rem; }
+        .sub-tag { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; margin-right: 0.5rem; border-radius: 6px; background: var(--accent-color); color: #fff; font-size: 0.9rem; }
+        :global([data-theme="dark"]) .sub-tag { color: #2d2d2d; }
+        .tradeoff { border-top: 1px solid var(--card-border); padding: 1.25rem 0; }
+        .tradeoff:last-child { padding-bottom: 0; }
+        .tradeoff p { margin: 0; }
+
         @media (max-width: 768px) {
           .project-detail-main { padding: 5rem 1.5rem; }
           h1 { font-size: 1.8rem; }
           .arch-grid { grid-template-columns: 1fr; }
           .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-          .eval-row { grid-template-columns: 1fr; gap: 0.25rem; }
-          .eval-header span:last-child { display: none; }
+          .meta-grid div { grid-template-columns: 1fr; gap: 0.1rem; }
           .demo-banner-content { flex-direction: column; align-items: flex-start; }
         }
       `}</style>
