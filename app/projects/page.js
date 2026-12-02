@@ -98,6 +98,15 @@ export default function ProjectsPage() {
       imageAlt: "WanderAR Cover",
       imageSrc: "/wander_ar_logo.PNG"
     },
+    {
+      id: 10,
+      title: "NASA HERC: Human Exploration Rover Challenge",
+      description: "Led a 5-person team to design and build a rover and programmed its real-time telemetry system in C.",
+      skills: "C, Telemetry, Rover Design, Team Leadership",
+      link: "/projects/nasa-herc",
+      imageAlt: "NASA HERC Cover",
+      imageSrc: "/nasa_herc_logo.svg"
+    },
   ];
 
   return (
